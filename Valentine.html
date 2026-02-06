@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>For My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Quicksand", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  color: #ff7eb3;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+h1 {
+  color: #ff5c8a;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+/* Buttons */
+.buttons {
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#yes {
+  background: #ff5c8a;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.05);
+}
+
+#no {
+  background: #ffe6ef;
+  color: #ff5c8a;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Success */
+.success {
+  animation: pop 0.8s ease forwards;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.signature {
+  margin-top: 20px;
+  font-weight: 600;
+  color: #ff5c8a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <h1>Will You Be My Valentine? 💘</h1>
+  <p>I promise hugs, smiles, and endless love.</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="accept()">Yes 💕</button>
+    <button id="no" onmouseenter="moveNo()">No 🙈</button>
+  </div>
+
+  <div class="signature">— From Woodley 💖</div>
+
+</div>
+
+<script>
+
+/* No Button Movement */
+const noBtn = document.getElementById("no");
+const container = document.querySelector(".buttons");
+
+function moveNo() {
+
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transform = "none";
+}
+
+/* Accept Button */
+function accept() {
+
+  const card = document.getElementById("card");
+
+  card.innerHTML = `
+    <div class="success">
+      <h1>Yayyy! 🥰💞</h1>
+      <p>You just made my heart very happy.</p>
+      <p>I can’t wait to make memories with you 💗</p>
+      <div class="signature">— Love, Woodley 💘</div>
+    </div>
+  `;
+}
+
+/* Floating Hearts Generator */
+function createHeart() {
+
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+  heart.style.fontSize = 15 + Math.random() * 20 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
